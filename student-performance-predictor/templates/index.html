@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Performance Predictor</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:#f5f7fb;
+    color:#1f2933;
+}
+header{
+    background:#0078d4;
+    color:white;
+    padding:24px 40px;
+}
+header h1{
+    margin:0;
+    font-size:26px;
+}
+header p{
+    margin:6px 0 0;
+    font-size:14px;
+    opacity:0.9;
+}
+section{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 40px;
+}
+section h2{
+    font-size:22px;
+    color:#0078d4;
+    margin-bottom:15px;
+    border-bottom:2px solid #e5e7eb;
+    padding-bottom:6px;
+}
+label{
+    display:block;
+    margin-top:18px;
+    font-weight:600;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:6px;
+    border:1px solid #ccd6e0;
+    font-size:14px;
+}
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    background:#0078d4;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button.secondary{
+    background:#6b7280;
+    margin-left:10px;
+}
+.result{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:10px;
+}
+.pass{ color:#16a34a; }
+.fail{ color:#dc2626; }
+footer{
+    background:#1f2933;
+    color:#cbd5e1;
+    text-align:center;
+    padding:16px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AI Student Performance Predictor</h1>
+<p>Microsoft Elevate Internship • Azure • Machine Learning</p>
+</header>
+
+<section>
+<h2>Student Academic Details</h2>
+
+<form action="/predict" method="post">
+
+<label>Study Hours (per day)</label>
+<input type="number" min="0" max="24" step="0.1"
+       name="study_hours" value="{{ study_hours }}" required>
+
+<label>Attendance (%)</label>
+<input type="number" min="0" max="100"
+       name="attendance" value="{{ attendance }}" required>
+
+<label>Previous Marks</label>
+<input type="number" min="0" max="100"
+       name="previous_marks" value="{{ previous_marks }}" required>
+
+<button type="submit">Predict Performance</button>
+
+<a href="/" style="text-decoration:none;">
+<button type="button" class="secondary">Reset</button>
+</a>
+
+</form>
+</section>
+
+<section>
+<h2>Prediction Result</h2>
+{% if prediction_text %}
+<div class="result {% if 'Pass' in prediction_text %}pass{% else %}fail{% endif %}">
+{{ prediction_text }}
+</div>
+<p>This prediction is generated using a machine learning classification model.</p>
+{% else %}
+<p>Prediction output will appear here.</p>
+{% endif %}
+</section>
+
+<section>
+<h2>Improvement Recommendations</h2>
+{% if improvement_tips %}
+<ul>
+{% for tip in improvement_tips %}
+<li>{{ tip }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Personalized improvement recommendations will be displayed here.</p>
+{% endif %}
+</section>
+
+<footer>
+© 2026 | AI-Based Student Performance Predictor | Python • Flask • Azure ML
+</footer>
+
+</body>
+</html>
